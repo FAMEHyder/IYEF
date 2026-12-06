@@ -1,36 +1,37 @@
 import multer from "multer";
 import path from "path";
+import fs from "fs";
 
-// Counter for auto-increment
+const mediaDir = "media";
+if (!fs.existsSync(mediaDir)) {
+  fs.mkdirSync(mediaDir, { recursive: true });
+}
+
 let counter = 0;
 
-// Set up storage engine for multer
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    cb(null, 'media/'); // Destination folder for images
+    cb(null, mediaDir);
   },
   filename: function (req, file, cb) {
-    // Generate a custom filename: auto-increment + date + original file extension
     const fileName = `${++counter}_${Date.now()}${path.extname(file.originalname)}`;
     cb(null, fileName);
-  }
+  },
 });
 
-// File filter for accepting only images
 const fileFilter = (req, file, cb) => {
-  const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png'];
+  const allowedTypes = ["image/jpeg", "image/jpg", "image/png", "image/webp"];
   if (allowedTypes.includes(file.mimetype)) {
     cb(null, true);
   } else {
-    cb(new Error("Invalid file type. Only JPEG, JPG, and PNG are allowed."), false);
+    cb(new Error("Invalid file type. Only JPEG, JPG, PNG, and WEBP are allowed."), false);
   }
 };
 
-// Set up multer middleware
 const upload = multer({
   storage: storage,
   fileFilter: fileFilter,
-  limits: { fileSize: 1024 * 1024 * 2 } // 5MB limit
+  limits: { fileSize: 1024 * 1024 * 5 },
 });
 
 export default upload;

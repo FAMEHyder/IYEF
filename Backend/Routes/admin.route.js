@@ -1,17 +1,10 @@
-import  express  from "express" 
+import express from "express";
+import Register, { login, getAdminById } from "../Controller/admin.controller.js";
 
-import  Register  from '../Controller/admin.controller.js';
-import { login } from "../Controller/admin.controller.js";
 const router = express.Router();
 
-
-
-
-router.post('/register',Register );
-router.post('/login',login );
-
-
-
-
+router.post("/register", Register);
+router.post("/login", login);
+router.get("/profile/:id", getAdminById);
 
 export default router;
